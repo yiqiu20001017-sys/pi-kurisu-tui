@@ -1,0 +1,60 @@
+{
+  "name": "pi-kurisu-tui",
+  "version": "0.1.0",
+  "description": "Makise Kurisu TUI pack for Pi on macOS: christina dark-plum theme, Kurisu braille header, frosted-glass Terminal.app profile, and a right sidebar workbench for sessions and workspaces.",
+  "type": "module",
+  "license": "MIT",
+  "author": "yiqiu20001017-sys",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yiqiu20001017-sys/pi-kurisu-tui.git"
+  },
+  "homepage": "https://github.com/yiqiu20001017-sys/pi-kurisu-tui#readme",
+  "bugs": {
+    "url": "https://github.com/yiqiu20001017-sys/pi-kurisu-tui/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-theme",
+    "pi-extension",
+    "pi-coding-agent",
+    "tui",
+    "theme",
+    "terminal-theme",
+    "macos",
+    "frosted-glass",
+    "kurisu"
+  ],
+  "files": [
+    "extensions",
+    "sidebar",
+    "themes",
+    "macos",
+    "licenses",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/kurisu-header.ts",
+      "./sidebar/src/index.ts"
+    ],
+    "themes": [
+      "./themes/christina.json",
+      "./themes/kurisu-cobalt.json"
+    ]
+  },
+  "dependencies": {
+    "@narumitw/pi-tui-kit": "0.70.1"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,41 @@
+pi-kurisu-tui
+Copyright (c) 2026 yiqiu20001017-sys
+
+This package is distributed under the MIT License (see LICENSE).
+It bundles and adapts third-party work, listed below with the licenses that
+apply to those parts.
+
+Original work in this repository
+--------------------------------
+- extensions/kurisu-header.ts
+- themes/christina.json, themes/kurisu-cobalt.json
+- macos/ (Terminal.app frosted-glass profile and install script)
+- package manifest, README, install glue
+
+Bundled third-party work
+------------------------
+sidebar/ is a modified fork of @suemi994/pi-sidebar 0.3.0 (MIT).
+  - sidebar/vendor/ui comes from pi-ui-extension 1.20.5, MIT License,
+    Copyright (c) 2026 1993yihuan. See licenses/pi-ui-extension-LICENSE.
+  - sidebar/vendor/btw comes from @narumitw/pi-btw 0.63.8, MIT License,
+    Copyright (c) 2026 narumiruna. See licenses/pi-btw-LICENSE.
+Local changes in sidebar/:
+  - "Sessions" is the default tab and uses an inline workbench that shows
+    an ACTIVE section plus a PROJECTS section that expands to each
+    workspace's sessions (sidebar/vendor/ui/extensions/session/workbench.ts).
+  - Tabs order is Sessions, Overview, Status, BTW (sidebar/src/tabs.ts).
+  See sidebar/FORK-NOTES.md for details.
+
+Reference / inspiration
+-----------------------
+This pack was inspired by pi-sakura-cyberdeck (MIT License,
+Copyright (c) 2026 beautifulrem), whose package layout and "visual pack for
+Pi" idea it follows. The upstream repository is forked at
+https://github.com/yiqiu20001017-sys/pi-sakura-cyberdeck. No code from
+pi-sakura-cyberdeck is copied into this repository; the header, themes,
+and macOS profile here are original. A copy of its license is provided in
+licenses/pi-sakura-cyberdeck-LICENSE for reference.
+
+Runtime dependency installed separately by Pi
+---------------------------------------------
+@narumitw/pi-tui-kit 0.70.1 (MIT), used by the bundled BTW sidebar.
