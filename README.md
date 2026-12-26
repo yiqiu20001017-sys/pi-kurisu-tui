@@ -1,12 +1,12 @@
 # pi-kurisu-tui
 
-面向 macOS 的 Pi TUI 一键美化包：**牧瀬紅莉栖（Makise Kurisu）盲文首图** + **christina 暗紫红主题** + **Terminal.app 毛玻璃描述文件** + **右侧 Sidebar 工作台**。
+Pi TUI 一键美化包：**牧瀬紅莉栖（Makise Kurisu）盲文首图** + **christina 暗紫红主题** + **右侧 Sidebar 工作台**。
 
-> 参考并致敬 [pi-sakura-cyberdeck](https://github.com/beautifulrem/pi-sakura-cyberdeck)（已 fork 到 [yiqiu20001017-sys/pi-sakura-cyberdeck](https://github.com/yiqiu20001017-sys/pi-sakura-cyberdeck)）。本包是独立实现：首图、配色、macOS 描述文件均为原创，仅沿用「visual pack for Pi」的打包形态。
+> 参考并致敬 [pi-sakura-cyberdeck](https://github.com/beautifulrem/pi-sakura-cyberdeck)（已 fork 到 [yiqiu20001017-sys/pi-sakura-cyberdeck](https://github.com/yiqiu20001017-sys/pi-sakura-cyberdeck)）。本包是独立实现：首图、配色均为原创，仅沿用「visual pack for Pi」的打包形态。
 
 ![pi-kurisu-tui 预览](assets/preview.png)
 
-> 上图：macOS Terminal.app 开启 `Kurisu Frosted` 毛玻璃后的真实窗口——左上 Kurisu 盲文首图、christina 主题配色、右侧 Sidebar（当前为 Status 标签）。
+> 上图：Terminal.app 中的实际窗口——左上 Kurisu 盲文首图、christina 主题配色、右侧 Sidebar（当前为 Status 标签）。
 
 ## 包含内容
 
@@ -16,11 +16,10 @@
 | christina 主题 | `themes/christina.json` | 深紫黑底 `#121116` + 珊瑚色 `#E68A72` + 长春花蓝 `#A4A5FF` |
 | 备用主题 | `themes/kurisu-cobalt.json` | 钴蓝配色（早期版本，按需 `/theme kurisu-cobalt` 切换） |
 | 右侧 Sidebar | `sidebar/`（`@suemi994/pi-sidebar` 的 fork） | Sessions / Overview / Status / BTW 四标签，Sessions 为 WorkBuddy 风格工作台 |
-| 毛玻璃 | `macos/apply-frosted.py`、`macos/Kurisu-Frosted.terminal` | 给 Terminal.app 安装半透明 + 背景模糊的窗口描述文件 |
 
 ## 安装
 
-要求：macOS、Pi 1.11+、Node ≥ 22.19，终端为 **Terminal.app** 全屏模式（Sidebar 需窗口 ≥ 120 列）。
+要求：Pi 1.11+、Node ≥ 22.19，全屏模式（Sidebar 需窗口 ≥ 120 列）。
 
 ```sh
 # 1. 安装 Pi 包（含扩展 + 主题，自动装依赖 @narumitw/pi-tui-kit）
@@ -28,32 +27,10 @@ pi install git:github.com/yiqiu20001017-sys/pi-kurisu-tui
 
 # 2. 启用主题（写入 ~/.pi/agent/settings.json 的 "theme": "christina"）
 pi        # 启动后输入 /theme，选择 christina
-
-# 3. 安装毛玻璃描述文件（macOS Terminal.app）
-git clone https://github.com/yiqiu20001017-sys/pi-kurisu-tui /tmp/pi-kurisu-tui
-python3 /tmp/pi-kurisu-tui/macos/apply-frosted.py
-# 然后完全退出 Terminal（Cmd+Q，所有窗口）再重新打开
 ```
 
 > **避免重复安装**：本包已自带 Sidebar 和首图扩展。若你之前装过 `npm:@suemi994/pi-sidebar`，或把 `kurisu-header.ts` 手动放在 `~/.pi/agent/extensions/`，请先移除
 > （`pi remove npm:@suemi994/pi-sidebar` 并删除 `~/.pi/agent/extensions/kurisu-header.ts`），否则侧边栏/头部会重复注册。
-
-## 毛玻璃：Terminal.app 描述文件
-
-「毛玻璃」不是 Pi 自身的功能，而是 macOS Terminal 的窗口描述文件（`BackgroundBlur` + 带 alpha 的背景色）实现的。`macos/apply-frosted.py` 会把名为 **Kurisu Frosted** 的描述文件合并进 Terminal 偏好设置，并把默认/启动描述文件指到它：
-
-```sh
-python3 macos/apply-frosted.py                # 默认 alpha 0.72、blur 1.0，并设为默认描述文件
-python3 macos/apply-frosted.py --alpha 0.62   # 更通透
-python3 macos/apply-frosted.py --no-default   # 只新增描述文件，不改默认
-python3 macos/apply-frosted.py --unset-default  # 把默认描述文件改回 Basic
-```
-
-- 背景色使用 `#1E1826`，与 christina 主题的紫黑底同色系，alpha 0.72、前/后台均开启 blur 1.0。
-- 脚本改动前会把 Terminal 偏好备份到 `~/Library/Application Support/pi-kurisu-tui/terminal-backup-<时间>.plist`。
-- 运行后必须在 Terminal 里 **Cmd+Q 完全退出**（并关闭所有窗口）再重开，新描述文件才会生效；当前已打开的窗口可在 `终端 → 设置 → 描述文件` 里手动选 `Kurisu Frosted`。
-- 手动方式：双击 `macos/Kurisu-Frosted.terminal` 按提示导入，再 `defaults write com.apple.Terminal 'Default Window Settings' -string 'Kurisu Frosted'`。
-- 仅适用于 Terminal.app；iTerm2 / Ghostty / kitty 用户请自行开启各自的 transparency + blur，Pi 端主题不受影响。
 
 ## Kurisu 首图
 
@@ -96,15 +73,12 @@ pi-kurisu-tui/
 ├── extensions/
 │   └── kurisu-header.ts    # Kurisu 盲文首图
 ├── assets/
-│   ├── preview.png         # 全窗口预览（毛玻璃 + 主题 + Sidebar）
+│   ├── preview.png         # 全窗口预览（主题 + 首图 + Sidebar）
 │   └── header.png          # 首图特写
 ├── themes/
 │   ├── christina.json      # 主主题
 │   └── kurisu-cobalt.json  # 备用主题
 ├── sidebar/                # @suemi994/pi-sidebar fork（src + vendor）
-├── macos/
-│   ├── apply-frosted.py    # 安装 Kurisu Frosted 描述文件
-│   └── Kurisu-Frosted.terminal
 ├── licenses/               # 第三方许可证副本
 ├── LICENSE / NOTICE
 └── CHANGELOG.md
@@ -115,8 +89,6 @@ pi-kurisu-tui/
 ```sh
 pi remove git:github.com/yiqiu20001017-sys/pi-kurisu-tui
 ```
-
-Terminal 描述文件可在 `终端 → 设置 → 描述文件` 中删除 `Kurisu Frosted`，或运行 `python3 macos/apply-frosted.py --unset-default` 恢复默认。
 
 ## 致谢与许可
 
@@ -129,14 +101,12 @@ Terminal 描述文件可在 `终端 → 设置 → 描述文件` 中删除 `Kuri
 
 ## English (short)
 
-A macOS-focused visual pack for Pi: the Makise Kurisu braille header, the
-`christina` plum-and-coral theme (plus `kurisu-cobalt` as an alternate), a
-right-hand sidebar workbench forked from `@suemi994/pi-sidebar`, and a script
-that installs a frosted-glass Terminal.app profile.
+A visual pack for Pi: the Makise Kurisu braille header, the `christina`
+plum-and-coral theme (plus `kurisu-cobalt` as an alternate), and a right-hand
+sidebar workbench forked from `@suemi994/pi-sidebar`.
 
 ```sh
 pi install git:github.com/yiqiu20001017-sys/pi-kurisu-tui
-python3 macos/apply-frosted.py   # then Cmd+Q Terminal and reopen
 ```
 
 MIT licensed; third-party attributions in `NOTICE` and `licenses/`.

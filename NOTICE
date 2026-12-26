@@ -9,7 +9,6 @@ Original work in this repository
 --------------------------------
 - extensions/kurisu-header.ts
 - themes/christina.json, themes/kurisu-cobalt.json
-- macos/ (Terminal.app frosted-glass profile and install script)
 - package manifest, README, install glue
 
 Bundled third-party work

@@ -1,7 +1,7 @@
 {
   "name": "pi-kurisu-tui",
-  "version": "0.1.0",
-  "description": "Makise Kurisu TUI pack for Pi on macOS: christina dark-plum theme, Kurisu braille header, frosted-glass Terminal.app profile, and a right sidebar workbench for sessions and workspaces.",
+  "version": "0.2.0",
+  "description": "Makise Kurisu visual pack for Pi: christina dark-plum theme, Kurisu braille header, and a right sidebar workbench for sessions and workspaces.",
   "type": "module",
   "license": "MIT",
   "author": "yiqiu20001017-sys",
@@ -21,15 +21,12 @@
     "tui",
     "theme",
     "terminal-theme",
-    "macos",
-    "frosted-glass",
     "kurisu"
   ],
   "files": [
     "extensions",
     "sidebar",
     "themes",
-    "macos",
     "assets",
     "licenses",
     "README.md",

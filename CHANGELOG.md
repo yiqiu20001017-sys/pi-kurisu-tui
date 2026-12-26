@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] - 2026-12-26
+
+- Removed the macOS frosted-glass Terminal.app profile and installer
+  (`macos/`), along with the frosted-glass references in the README,
+  package description, keywords and `files` list.
+- Package is no longer macOS-specific: Kurisu header, christina theme and
+  sidebar workbench only.
+
 ## [0.1.0] - 2026-12-26
 
 Initial public release of pi-kurisu-tui.
