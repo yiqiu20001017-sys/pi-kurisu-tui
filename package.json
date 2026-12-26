@@ -30,6 +30,7 @@
     "sidebar",
     "themes",
     "macos",
+    "assets",
     "licenses",
     "README.md",
     "CHANGELOG.md",
@@ -44,7 +45,8 @@
     "themes": [
       "./themes/christina.json",
       "./themes/kurisu-cobalt.json"
-    ]
+    ],
+    "image": "https://raw.githubusercontent.com/yiqiu20001017-sys/pi-kurisu-tui/main/assets/preview.png"
   },
   "dependencies": {
     "@narumitw/pi-tui-kit": "0.70.1"

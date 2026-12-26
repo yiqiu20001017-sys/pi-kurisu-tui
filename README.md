@@ -4,6 +4,10 @@
 
 > 参考并致敬 [pi-sakura-cyberdeck](https://github.com/beautifulrem/pi-sakura-cyberdeck)（已 fork 到 [yiqiu20001017-sys/pi-sakura-cyberdeck](https://github.com/yiqiu20001017-sys/pi-sakura-cyberdeck)）。本包是独立实现：首图、配色、macOS 描述文件均为原创，仅沿用「visual pack for Pi」的打包形态。
 
+![pi-kurisu-tui 预览](assets/preview.png)
+
+> 上图：macOS Terminal.app 开启 `Kurisu Frosted` 毛玻璃后的真实窗口——左上 Kurisu 盲文首图、christina 主题配色、右侧 Sidebar（当前为 Status 标签）。
+
 ## 包含内容
 
 | 模块 | 位置 | 作用 |
@@ -53,6 +57,8 @@ python3 macos/apply-frosted.py --unset-default  # 把默认描述文件改回 Ba
 
 ## Kurisu 首图
 
+![Kurisu 首图特写](assets/header.png)
+
 `extensions/kurisu-header.ts` 通过 `ctx.ui.setHeader` 渲染自己的 header：
 
 - 64×16 的原始盲文字符画按面积加权平均缩到 48×12，阈值 0.42，左对齐并留 2 列内边距；
@@ -89,6 +95,9 @@ pi-kurisu-tui/
 ├── package.json            # Pi 包清单（extensions / themes / 依赖）
 ├── extensions/
 │   └── kurisu-header.ts    # Kurisu 盲文首图
+├── assets/
+│   ├── preview.png         # 全窗口预览（毛玻璃 + 主题 + Sidebar）
+│   └── header.png          # 首图特写
 ├── themes/
 │   ├── christina.json      # 主主题
 │   └── kurisu-cobalt.json  # 备用主题

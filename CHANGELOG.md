@@ -11,4 +11,6 @@ Initial public release of pi-kurisu-tui.
   sidebar (Sessions / Overview / Status / BTW, inline project expansion).
 - Added `macos/apply-frosted.py` and `macos/Kurisu-Frosted.terminal` to
   install a frosted-glass Terminal.app profile (alpha 0.72, blur 1.0).
+- Added `assets/preview.png` (full window) and `assets/header.png` (header
+  close-up) as README examples, and set `pi.image` for the Pi package gallery.
 - Forked the reference project `beautifulrem/pi-sakura-cyberdeck`.
